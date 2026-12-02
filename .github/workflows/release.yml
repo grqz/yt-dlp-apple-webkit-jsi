@@ -46,6 +46,14 @@ jobs:
         EOF
         echo "::endgroup::"
 
+    - name: Build wheel
+      shell: bash
+      run: |
+        hatch build -t wheel
+        ls -l dist/*.whl
+        # the release must ship the bundled challenge solver script
+        python -m zipfile -l dist/*.whl | grep -q 'yt_dlp_plugins/webkit_jsi/lib/scripts/yt.solver.core.min.js'
+
     - name: Bundle and create release notes
       id: bundle
       env:
@@ -77,10 +85,12 @@ jobs:
         GH_TOKEN: ${{ github.token }}
       run: |
         # --notes-file "bundle/CHANGELOG.md"
+        wheel=$(ls dist/*.whl)
         gh release create "${tag}" \
           --title "${project_name} ${tag}" \
           --generate-notes \
-          "bundle/${project_name}.zip"
+          "bundle/${project_name}.zip" \
+          "${wheel}"
 
     #     r=$(cat CHANGELOG.md)                           # <--- Read release Notes
     #     r="${r//'%'/'%25'}"                             # Multiline escape sequences for %
