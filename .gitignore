@@ -5,3 +5,4 @@ misc/hello
 misc/translated
 core
 dist/
+.venv/

@@ -9,7 +9,7 @@ from ..webkit_jsi.lib.easy import WKJSE_Factory, WKJSE_Webview
 from ..webkit_jsi.lib.api import DarwinMinVer
 
 
-__version__ = '0.1.1'
+__version__ = '0.2.0'
 
 
 FACTORY_CACHE_TYPE = WKJSE_Factory
